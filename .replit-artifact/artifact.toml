@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Astha Para Medical College"
+version = "1.0.0"
+id = "artifacts/astha-medical-college"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18529
+
+[services.development]
+run = "pnpm --filter @workspace/astha-medical-college run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/astha-medical-college", "run", "build" ]
+publicDir = "artifacts/astha-medical-college/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18529"
+BASE_PATH = "/"
